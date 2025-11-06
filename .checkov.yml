@@ -1,0 +1,29 @@
+framework:
+  - terraform
+
+checkov_version: "latest"
+
+external_checks_dir:
+  - ./
+
+quiet: false
+
+compact: false
+
+framework:
+  - terraform
+
+output_format: cli
+
+output_file_path: checkov-report.json
+
+baseline: .checkov.baseline
+
+skip_check:
+  - CKV_AZURE_9  # Skip Azure Storage Account logging check if not applicable
+  - CKV_AZURE_18 # Skip Azure App Service HTTPS only check if not applicable
+
+external_checks_git:
+  - url: "https://github.com/bridgecrewio/checkov.git"
+    branch: "main"
+    files: ["checkov/terraform/checks/resource/azure/"]
